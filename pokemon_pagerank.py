@@ -5,7 +5,17 @@ import type_values
 
 class TypeCombination:
     """Class representing a grouping of up to three types - one or two
-    defensive types and one attacking type."""
+    defensive types and one attacking type.
+    
+    Attributes:
+        type_1: An int representing the first defensive type.
+        type_2: An int representing the second defensive type.
+        type_attack: An int representing the attacking type.
+        chart: A list of floats for type multipliers.
+        is_stab: A bool representing a match between attacking and defending typing.
+        rank: A float representing the current score of this combination.
+        win_list: A list of ints representing the indices of combinations this one beats.
+        lose_list: A list of ints representing the indices of combinations this one loses to."""
 
     def __init__(self, t_1: int, t_2: int, attack: int, chart: list[float]):
         """Create a combination based on the given types and interactions.
@@ -26,7 +36,7 @@ class TypeCombination:
         self.is_stab = t_1 == attack or t_2 == attack
 
         # Variables used by the ranking algorithm.
-        self.rank = 0
+        self.rank = 0.0
         self.win_list = []
         self.lose_list = []
 
